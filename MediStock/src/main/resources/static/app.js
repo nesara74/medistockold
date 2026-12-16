@@ -378,8 +378,7 @@ function renderPaymentSection(o){
       html += `<div style="margin-top:10px"><span class="status-badge st-verified" style="font-size:11px">Payment verified ✓</span></div>`;
     } else if (isBuyer && payStatus === 'REJECTED') {
       html += `<div style="margin-top:10px"><span class="status-badge st-rejected" style="font-size:11px;color:#b00">Payment rejected${o.paymentRejectedReason?' — '+esc(o.paymentRejectedReason):''}</span></div>`;
-    } else if (isBuyer && payStatus === 'REJECTED') {
-      html += `<div style="margin-top:10px"><label style="font-size:11px;font-weight:800;display:block;margin-bottom:6px">Enter UTR / Transaction Reference</label><input type="text" id="upiUtrInput" placeholder="Enter UTR/reference" style="width:100%;height:40px;border:1px solid var(--line);border-radius:7px;padding:0 12px"></div>`;
+      html += `<div style="margin-top:8px"><label style="font-size:11px;font-weight:800;display:block;margin-bottom:6px">Enter UTR / Transaction Reference</label><input type="text" id="upiUtrInput" placeholder="Enter UTR/reference" style="width:100%;height:40px;border:1px solid var(--line);border-radius:7px;padding:0 12px"></div>`;
       html += `<div style="margin-top:8px"><button type="button" class="primary" onclick="submitPayment(${o.id})" style="width:100%">Resubmit Payment Reference</button></div>`;
     }
     if (isSeller && payStatus === 'SUBMITTED') {
@@ -401,8 +400,7 @@ function renderPaymentSection(o){
       html += `<div style="margin-top:10px"><span class="status-badge st-verified" style="font-size:11px">Payment verified ✓</span></div>`;
     } else if (isBuyer && payStatus === 'REJECTED') {
       html += `<div style="margin-top:10px"><span class="status-badge st-rejected" style="font-size:11px;color:#b00">Payment rejected${o.paymentRejectedReason?' — '+esc(o.paymentRejectedReason):''}</span></div>`;
-    } else if (isBuyer && payStatus === 'REJECTED') {
-      html += `<div style="margin-top:10px"><label style="font-size:11px;font-weight:800;display:block;margin-bottom:6px">Enter Transaction Reference</label><input type="text" id="bankRefInput" placeholder="Enter reference/UTR" style="width:100%;height:40px;border:1px solid var(--line);border-radius:7px;padding:0 12px"></div>`;
+      html += `<div style="margin-top:8px"><label style="font-size:11px;font-weight:800;display:block;margin-bottom:6px">Enter Transaction Reference</label><input type="text" id="bankRefInput" placeholder="Enter reference/UTR" style="width:100%;height:40px;border:1px solid var(--line);border-radius:7px;padding:0 12px"></div>`;
       html += `<div style="margin-top:8px"><button type="button" class="primary" onclick="submitPayment(${o.id})" style="width:100%">Resubmit Payment Reference</button></div>`;
     }
     if (isSeller && payStatus === 'SUBMITTED') {
@@ -427,7 +425,10 @@ function renderPaymentSection(o){
 
   container.innerHTML = html;
   const odItems = $('odItems');
-  if (odItems) odItems.parentNode.insertBefore(container, odItems.nextSibling);
+  if (odItems) {
+    document.querySelectorAll('.payment-section').forEach(el=>el.remove());
+    odItems.parentNode.insertBefore(container, odItems.nextSibling);
+  }
 }
 
 function copyText(text){
@@ -442,7 +443,8 @@ function openUpiApp(upiId, amount){
 
 async function submitPayment(orderId){
   let reference='';
-  const methodInput = $('upiUtrInput') || $('bankRefInput');
+  const od = $('orderDetail');
+  const methodInput = od ? od.querySelector('#upiUtrInput, #bankRefInput') : ($('upiUtrInput') || $('bankRefInput'));
   if (methodInput) reference = methodInput.value.trim();
   if (!reference){msg('odMsg','Enter transaction reference.');return;}
   try{
