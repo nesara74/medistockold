@@ -531,6 +531,7 @@ function bindDashboardEvents(owner){
   $('setShopUpiQr')?.addEventListener('change',function(){const f=this.files&&this.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{shopUpiQr=r.result;if($('setShopUpiPreview')){$('setShopUpiPreview').src=r.result;$('setShopUpiPreview').hidden=false;}};r.readAsDataURL(f);});
   $('setShopUpiId')?.addEventListener('input',function(){
     shopUpiId=this.value.trim();
+    shopUpiQr=''; // clear uploaded QR so billing regenerates from UPI ID
     const preview=$('setShopUpiPreview');
     if(preview){
       if(shopUpiId){
@@ -541,6 +542,7 @@ function bindDashboardEvents(owner){
         preview.hidden=true;
       }
     }
+    updateQr(); // refresh billing panel immediately
   });
   $('refreshProfile')?.addEventListener('click',loadProfile);
   $('cancelMedEdit')?.addEventListener('click',()=>cancelMedicineEdit());
