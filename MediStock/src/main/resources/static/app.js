@@ -110,6 +110,23 @@ async function refreshMe(){
   }catch{setUser(null);}
 }
 
+async function loadShopInfo(){
+  if(!current || (!isOwner() && !isWorker())) return;
+  try{
+    const s=await api('/shops/mine');
+    shopUpiQr=s.upiQr||'';
+    shopUpiId=s.upiId||'';
+    if($('setShopName'))$('setShopName').value=s.name||'';
+    if($('setShopPhone'))$('setShopPhone').value=s.phone||'';
+    if($('setShopAddress'))$('setShopAddress').value=s.address||'';
+    if($('setShopLicense'))$('setShopLicense').value=s.licenseNumber||'';
+    if($('setShopUpiId'))$('setShopUpiId').value=shopUpiId;
+    if($('setShopBankDetails'))$('setShopBankDetails').value=s.bankDetails||'';
+    if($('setShopUpiPreview')){$('setShopUpiPreview').src=s.upiQr||'';$('setShopUpiPreview').hidden=!s.upiQr;}
+    updateQr();
+  }catch(e){}
+}
+
 function openWorkspace(){
   if(!current){openAuth('login');return;}
   document.querySelectorAll('body > .topbar, body > main, body > footer').forEach(el=>el.hidden=true);
@@ -117,6 +134,7 @@ function openWorkspace(){
   $('workspaceName').textContent=current.name||current.username;
   $('workspaceRole').textContent=`${permLabel()}${current.shopName?' · '+current.shopName:''}`;
   buildDashboard();
+  loadShopInfo();
   refreshNotifications(true);
 }
 function closeWorkspace(){
@@ -866,34 +884,30 @@ async function loadProfile(){
 
 async function loadSettings(){
   if(!isOwner())return;
-  try{
-    const s=await api('/shops/mine');
-    if($('setShopName'))$('setShopName').value=s.name||'';
-    if($('setShopPhone'))$('setShopPhone').value=s.phone||'';
-    if($('setShopAddress'))$('setShopAddress').value=s.address||'';
-    if($('setShopLicense'))$('setShopLicense').value=s.licenseNumber||'';
-    current.shopName=s.name;
-    shopUpiQr=s.upiQr||'';
-    shopUpiId=s.upiId||'';
-    if($('setShopUpiId'))$('setShopUpiId').value=shopUpiId;
-    if($('setShopBankDetails'))$('setShopBankDetails').value=s.bankDetails||'';
-    if($('setShopUpiPreview')){$('setShopUpiPreview').src=s.upiQr||'';$('setShopUpiPreview').hidden=!s.upiQr;}
-    msg('shopSettingsMsg','');
-  }catch(error){msg('shopSettingsMsg',error.message);}
+  await loadShopInfo();
 }
 async function saveShopSettings(e){
   e.preventDefault();
   try{
-    const body={name:$('setShopName').value.trim(),phone:$('setShopPhone').value.trim(),address:$('setShopAddress').value.trim()};
-    if(shopUpiQr)body.upiQr=shopUpiQr;
     const upiId=$('setShopUpiId')?$('setShopUpiId').value.trim():'';
-    if(upiId)body.upiId=upiId;
     const bankDetails=$('setShopBankDetails')?$('setShopBankDetails').value.trim():'';
-    if(bankDetails)body.bankDetails=bankDetails;
+    const body={
+      name:$('setShopName').value.trim(),
+      phone:$('setShopPhone').value.trim(),
+      address:$('setShopAddress').value.trim(),
+      upiId:upiId,
+      upiQr:shopUpiQr||'',
+      bankDetails:bankDetails
+    };
     const s=await api(`/shops/${current.shopId}`,{method:'PATCH',body:JSON.stringify(body)});
     current.shopName=s.name;
+    shopUpiId=s.upiId||'';
+    shopUpiQr=s.upiQr||'';
+    if($('setShopUpiId'))$('setShopUpiId').value=shopUpiId;
+    if($('setShopUpiPreview')){$('setShopUpiPreview').src=shopUpiQr;$('setShopUpiPreview').hidden=!shopUpiQr;}
     $('workspaceRole').textContent=`${permLabel()}${current.shopName?' · '+current.shopName:''}`;
     msg('shopSettingsMsg','Shop settings saved.');
+    updateQr();
     loadPublicShops();
   }catch(error){msg('shopSettingsMsg',error.message);}
 }
