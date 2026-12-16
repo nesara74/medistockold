@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b5f5a">
+  <title>MediStock | Find a trusted pharmacy</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="MediStock home">
+      <span class="brand-mark" aria-hidden="true">+</span>
+      <span>MediStock<small>PHARMACY NETWORK</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#shops">Find Shops</a>
+      <a href="#about">About</a>
+      <a href="#help">Help</a>
+    </nav>
+    <button class="login-trigger" id="loginTrigger" type="button">Login</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Your neighbourhood pharmacy network</p>
+        <h1>Find a pharmacy.<br><em>Get the care you need.</em></h1>
+        <p class="hero-lead">Search verified MediStock shops near you, check their details and call directly for availability.</p>
+      </div>
+      <div class="search-card" aria-labelledby="shopSearchTitle">
+        <div class="search-title">
+          <span class="cross-mark" aria-hidden="true">+</span>
+          <div><p>NEARBY PHARMACY</p><h2 id="shopSearchTitle">Where are you looking?</h2></div>
+        </div>
+        <form id="publicSearchForm" role="search">
+          <label for="publicShopSearch">Shop name or address</label>
+          <div class="public-search-row">
+            <input id="publicShopSearch" type="search" placeholder="Try “Central” or “MG Road”" autocomplete="address-level2">
+            <button type="submit" aria-label="Search shops">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 4 4"></path></svg>
+            </button>
+          </div>
+        </form>
+        <p class="search-meta"><span class="status-dot"></span><span id="publicShopCount">Loading verified shops…</span></p>
+      </div>
+    </section>
+
+    <section class="directory" id="shops">
+      <div class="section-heading">
+        <div><p class="eyebrow">VERIFIED DIRECTORY</p><h2>Pharmacies you can trust</h2></div>
+        <p id="directorySummary">All active shops in the network</p>
+      </div>
+      <div id="shopDirectory" class="shop-directory" aria-live="polite">
+        <div class="loading-card">Loading shops…</div>
+      </div>
+      <button class="text-button" id="showAllShops" type="button" hidden>Show all shops</button>
+    </section>
+
+    <section class="about" id="about">
+      <div>
+        <p class="eyebrow">ABOUT MEDISTOCK</p>
+        <h2>One network for pharmacies,<br>one simple search for everyone.</h2>
+      </div>
+      <div class="steps">
+        <article><span>01</span><h3>Find a shop</h3><p>Search the public directory by shop name or area.</p></article>
+        <article><span>02</span><h3>Check details</h3><p>See the address, phone number and verified badge.</p></article>
+        <article><span>03</span><h3>Call directly</h3><p>Speak to the pharmacy about medicines and availability.</p></article>
+      </div>
+    </section>
+
+    <section class="help" id="help">
+      <div>
+        <p class="eyebrow">NEED HELP?</p>
+        <h2>We’re here to help.</h2>
+      </div>
+      <div class="help-links">
+        <a href="mailto:support@medistock.local"><span>For residents</span><strong>support@medistock.local ↗</strong></a>
+        <button type="button" id="shopOwnerHelp"><span>For pharmacy owners</span><strong>Register or sign in ↗</strong></button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand footer-brand"><span class="brand-mark">+</span><span>MediStock<small>PHARMACY NETWORK</small></span></div>
+    <p>Trusted local pharmacy connections.</p>
+  </footer>
+
+  <div class="modal-backdrop" id="authBackdrop" hidden>
+    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="close-button" id="closeAuth" type="button" aria-label="Close">×</button>
+      <div class="auth-heading"><span class="brand-mark">+</span><div><p>MEDISTOCK ACCOUNT</p><h2 id="authTitle">Welcome back</h2></div></div>
+      <div class="auth-tabs" role="tablist" aria-label="Account action">
+        <button class="active" id="signInTab" type="button" role="tab" aria-selected="true">Sign in</button>
+        <button id="registerTab" type="button" role="tab" aria-selected="false">Register shop</button>
+      </div>
+
+      <form id="loginForm" class="auth-panel">
+        <div class="role-tabs" aria-label="Login role">
+          <button class="active" type="button" data-role="SHOP_OWNER">Shop Owner</button>
+          <button type="button" data-role="SHOP_WORKER">Shop Worker</button>
+          <button type="button" data-role="SUPER_ADMIN">Platform Admin</button>
+        </div>
+        <label>Username<input id="username" name="username" autocomplete="username" placeholder="Enter username"></label>
+        <label>Password<input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter password"></label>
+        <button class="primary wide" id="loginBtn" type="submit">Sign in →</button>
+        <p class="message" id="authMsg"></p>
+      </form>
+
+      <form id="registerForm" class="auth-panel" hidden>
+        <div class="form-grid">
+          <label>Shop name<input id="shopName" placeholder="Example Medicals"></label>
+          <label>Owner name<input id="ownerName" placeholder="Full name"></label>
+          <label>Username<input id="newUsername" autocomplete="username" placeholder="Choose username"></label>
+          <label>Password<input id="newPassword" type="password" autocomplete="new-password" placeholder="Minimum 8 characters"></label>
+          <label>Drug licence number<input id="license" placeholder="Licence number"></label>
+          <label>Phone number<input id="phone" type="tel" placeholder="+91 98765 43210"></label>
+          <label class="full">Shop address<input id="address" placeholder="Street, area, city"></label>
+        </div>
+        <button class="primary wide" id="registerBtn" type="submit">Create shop account</button>
+        <p class="message" id="regMsg"></p>
+      </form>
+    </section>
+  </div>
+
+  <aside class="workspace" id="workspace" aria-label="Account workspace" aria-hidden="true">
+    <div class="workspace-header">
+      <div><p>ACCOUNT WORKSPACE</p><h2 id="workspaceName">Signed in</h2><span id="workspaceRole"></span></div>
+      <div id="workspaceHeaderActions" class="workspace-header-actions">
+        <button class="secondary notif-btn" id="notifBtn" type="button" hidden>🔔<span id="notifCount" class="notif-badge" hidden></span></button>
+        <button class="secondary" id="workspaceLogout" type="button">Sign out</button>
+        <button class="close-button" id="closeWorkspace" type="button" aria-label="Close workspace">×</button>
+      </div>
+    </div>
+    <div id="notifPanel" class="notif-panel" hidden><div class="notif-head"><strong>Notifications</strong><button class="text-button" id="notifReadAll" type="button">Mark all read</button></div><div id="notifList"></div></div>
+    <nav class="workspace-nav" id="workspaceNav" aria-label="Workspace sections"></nav>
+    <div class="workspace-content">
+      <section class="workspace-view" id="inventoryView">
+        <div class="view-heading"><div><p>YOUR SHOP</p><h3>Inventory</h3></div><button class="secondary" id="refreshMeds" type="button">Refresh</button></div>
+        <div class="form-grid inventory-form">
+          <label>Medicine name<input id="medName"></label><label>Brand<input id="medBrand"></label><label>Batch number<input id="batch"></label>
+          <label>Barcode<input id="barcode"></label><label>Quantity<input id="qty" type="number" min="0" value="0"></label><label>Reorder level<input id="reorder" type="number" min="0" value="5"></label>
+          <label>Selling price (₹)<input id="price" type="number" min="0" step=".01" value="0"></label><label>Expiry date<input id="expiry" type="date"></label><label>Rack / shelf<input id="rack" placeholder="A-01"></label>
+        </div>
+        <button class="primary" id="addMed" type="button">＋ Add medicine</button><p id="medMsg" class="message"></p>
+        <div class="table-wrap"><table><thead><tr><th>Medicine</th><th>Brand</th><th>Stock</th><th>Expiry</th><th>Rack</th><th>Price</th></tr></thead><tbody id="medicineRows"><tr><td colspan="6" class="empty">Loading inventory…</td></tr></tbody></table></div>
+      </section>
+      <section class="workspace-view" id="ordersView" hidden>
+        <div class="view-heading"><div><p>ORDER ACTIVITY</p><h3>Shop orders</h3></div><button class="secondary" id="refreshOrders" type="button">Refresh</button></div>
+        <div class="order-tools">
+          <div><h4>Search network stock</h4><div class="searchline"><input id="searchQuery" placeholder="Medicine name"><button class="secondary" id="searchBtn" type="button">Search</button></div><div id="searchResults" class="result-grid"></div></div>
+          <div><h4>Create shop order</h4><div class="form-grid"><label>Seller shop ID<input id="sellerId" type="number"></label><label>Medicine ID<input id="orderMedId" type="number"></label><label>Quantity<input id="orderQty" type="number" min="1" value="1"></label><label>Payment<select id="payment"><option>UPI</option><option>ONLINE</option><option>BANK_TRANSFER</option><option>CASH_ON_DELIVERY</option></select></label></div><button class="primary" id="placeOrder" type="button">Place order →</button><p id="orderMsg" class="message"></p></div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Order</th><th>Buyer</th><th>Seller</th><th>Status</th><th>Amount</th><th>Payment</th></tr></thead><tbody id="orderRows"><tr><td colspan="6" class="empty">Loading orders…</td></tr></tbody></table></div>
+      </section>
+      <section class="workspace-view" id="shopView" hidden>
+        <div class="view-heading"><div><p>SHOP ACCOUNT</p><h3>Team tools</h3></div></div>
+        <div class="form-grid"><label>Worker name<input id="workerName" placeholder="Full name"></label><label>Username<input id="workerUsername" placeholder="worker.username"></label><label>Password<input id="workerPassword" type="password" placeholder="Minimum 8 characters"></label></div>
+        <button class="primary" id="addWorker" type="button">Create worker</button><p id="workerMsg" class="message"></p>
+      </section>
+      <section class="workspace-view" id="adminView" hidden>
+        <div class="view-heading"><div><p>PLATFORM CONTROL</p><h3>Shop verification</h3></div><button class="secondary" id="refreshShops" type="button">Refresh</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Shop</th><th>Licence</th><th>Address</th><th>Phone</th><th>Verification</th><th>Action</th></tr></thead><tbody id="shopRows"><tr><td colspan="6" class="empty">Loading shops…</td></tr></tbody></table></div>
+      </section>
+      <section class="workspace-view" id="accountsView" hidden>
+        <div class="view-heading"><div><p>PLATFORM CONTROL</p><h3>Account management</h3></div></div>
+        <div class="account-panels">
+          <article class="account-panel">
+            <div class="account-panel-heading"><span>01</span><div><p>SHOP ONBOARDING</p><h4>Register a shop</h4></div></div>
+            <form id="adminShopForm">
+              <div class="form-grid">
+                <label>Shop name<input id="adminShopName" autocomplete="organization" placeholder="Example Medicals" required></label>
+                <label>Owner full name<input id="adminOwnerName" autocomplete="name" placeholder="Full name" required></label>
+                <label>Owner username<input id="adminOwnerUsername" autocomplete="username" placeholder="owner.username" required></label>
+                <label>Owner password<input id="adminOwnerPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Minimum 8 characters" required></label>
+                <label>Drug licence<input id="adminLicense" placeholder="Licence number" required></label>
+                <label>Phone number<input id="adminPhone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required></label>
+                <label class="full">Shop address<input id="adminAddress" autocomplete="street-address" placeholder="Street, area, city" required></label>
+              </div>
+              <button class="primary wide" type="submit">Create shop account</button>
+              <p class="message" id="adminShopMsg" role="status" aria-live="polite"></p>
+            </form>
+          </article>
+          <article class="account-panel account-panel-admin">
+            <div class="account-panel-heading"><span>02</span><div><p>TRUSTED ACCESS</p><h4>Create platform admin</h4></div></div>
+            <form id="adminAccountForm">
+              <div class="form-grid">
+                <label>Full name<input id="adminFullName" autocomplete="name" placeholder="Full name" required></label>
+                <label>Username<input id="adminUsername" autocomplete="username" placeholder="admin.username" required></label>
+                <label class="full">Password<input id="adminPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Minimum 8 characters" required></label>
+              </div>
+              <button class="primary wide" type="submit">Create admin account</button>
+              <p class="message" id="adminAccountMsg" role="status" aria-live="polite"></p>
+            </form>
+          </article>
+        </div>
+      </section>
+    </div>
+  </aside>
+  <div class="workspace-scrim" id="workspaceScrim" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

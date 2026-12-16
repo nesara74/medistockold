@@ -1,0 +1,38 @@
+# Maven
+target/
+*.jar
+*.war
+*.ear
+.mvn/
+mvnw
+mvnw.cmd
+mvnw.bat
+
+# IDE / editor
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+*.classpath
+*.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Java / build
+*.class
+*.log
+
+# App runtime data
+./data/
+data/
+
+# Credentials (never commit)
+LOCAL-CREDENTIALS.md
+
+# Kilo (agent)
+.kilo/
