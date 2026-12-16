@@ -135,3 +135,16 @@ body.dashboard-mode{overflow:hidden}
 .net-filters label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:#45564f}
 .net-filters select,.net-filters input{padding:9px 10px;border:1px solid #ccd8d2;border-radius:8px;background:#fff;font:inherit}
 #attCustom{display:inline-flex;gap:8px;align-items:end}
+
+.st-pay{background:#eef4ff;color:#2c5aa0}
+.st-submitted{background:#fff4e6;color:#8a5a12}
+.st-verified{background:#e2f4ea;color:#146c43}
+.st-rejected{background:#fde9df;color:#a44d34}
+.st-collected{background:#e2f4ea;color:#146c43}
+.payment-section{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.payment-section .payment-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.payment-section .payment-header h3{margin:0;font-size:16px}
+.payment-section > div{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0;font-size:12px}
+.payment-section > div span{color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.payment-section > div strong{color:var(--ink)}
+.payment-section textarea{width:100%;height:70px;border:1px solid var(--line);border-radius:7px;padding:0 12px;background:white;color:var(--ink);font:inherit;resize:vertical}

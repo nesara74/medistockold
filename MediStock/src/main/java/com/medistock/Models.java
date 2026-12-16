@@ -6,7 +6,7 @@ import java.time.LocalDate;
 @Entity @Table(name="shops")
 class Shop {
  @Id @GeneratedValue(strategy=GenerationType.IDENTITY) Long id;
- String name; String licenseNumber; String address; String phone; String upiQr; String upiId;
+ String name; String licenseNumber; String address; String phone; String upiQr; String upiId; String bankDetails;
   boolean verified=false; boolean active=true;
 }
 @Entity @Table(name="users")
@@ -43,6 +43,23 @@ class ShopOrder {
  LocalDateTime createdAt=LocalDateTime.now();
  LocalDateTime updatedAt=LocalDateTime.now();
  LocalDateTime acceptedAt; LocalDateTime dispatchedAt; LocalDateTime completedAt; LocalDateTime cancelledAt;
+}
+@Entity @Table(name="payment_records")
+class PaymentRecord {
+ @Id @GeneratedValue(strategy=GenerationType.IDENTITY) Long id;
+ @ManyToOne(optional=false) ShopOrder order;
+ String paymentMethod; // UPI, BANK_TRANSFER, CASH_ON_DELIVERY
+ String paymentStatus; // PENDING, SUBMITTED, VERIFIED, REJECTED, COD_PENDING, COD_COLLECTED
+ String transactionReference; // UTR or reference entered by buyer
+ String sellerUpiId; // snapshot of seller's UPI ID at time of order
+ String sellerQrCode; // snapshot of seller's QR at time of order
+ String bankDetails; // seller's bank details
+ Double amount; // payable amount
+ Long verifiedBy; // user id who verified/rejected
+ LocalDateTime verifiedAt;
+ String rejectedReason;
+ @Column(nullable=false) LocalDateTime createdAt=LocalDateTime.now();
+ LocalDateTime updatedAt=LocalDateTime.now();
 }
 @Entity @Table(name="shop_order_items")
 class ShopOrderItem {

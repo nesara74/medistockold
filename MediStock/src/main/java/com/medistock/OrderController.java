@@ -17,11 +17,12 @@ class OrderController {
  private final ShopRepository shops;
  private final MedicineRepository meds;
  private final NotificationRepository notifications;
+ private final PaymentRecordRepository payments;
 
  private static final List<String> PAYMENT_METHODS = List.of("UPI", "ONLINE", "BANK_TRANSFER", "CASH_ON_DELIVERY");
 
- OrderController(ShopOrderRepository o, ShopOrderItemRepository i, ShopRepository s, MedicineRepository m, NotificationRepository n) {
-  orders = o; items = i; shops = s; meds = m; notifications = n;
+ OrderController(ShopOrderRepository o, ShopOrderItemRepository i, ShopRepository s, MedicineRepository m, NotificationRepository n, PaymentRecordRepository p) {
+  orders = o; items = i; shops = s; meds = m; notifications = n; payments = p;
  }
 
  // ---------------- create ----------------
@@ -195,6 +196,24 @@ class OrderController {
   o.acceptedAt = LocalDateTime.now();
   touch(o);
   orders.save(o);
+  if ("CASH_ON_DELIVERY".equals(o.paymentMethod)) {
+   PaymentRecord pr = payments.findByOrderId(o.id).orElseGet(() -> {
+    PaymentRecord r = new PaymentRecord();
+    r.order = o;
+    r.paymentMethod = "CASH_ON_DELIVERY";
+    r.paymentStatus = "COD_PENDING";
+    r.amount = o.totalAmount;
+    r.sellerUpiId = o.sellerShop == null ? "" : (o.sellerShop.upiId == null ? "" : o.sellerShop.upiId);
+    r.sellerQrCode = o.sellerShop == null ? "" : (o.sellerShop.upiQr == null ? "" : o.sellerShop.upiQr);
+    r.bankDetails = o.sellerShop == null ? "" : (o.sellerShop.bankDetails == null ? "" : o.sellerShop.bankDetails);
+    return r;
+   });
+   pr.paymentStatus = "COD_PENDING";
+   pr.updatedAt = LocalDateTime.now();
+   payments.save(pr);
+   o.paymentStatus = "COD_PENDING";
+   orders.save(o);
+  }
   notify(o.buyerShop, o, "Order " + ref(o) + " accepted by " + o.sellerShop.name + " — stock reserved");
   return view(o);
  }
@@ -381,6 +400,24 @@ class OrderController {
   v.put("dispatchedAt", ts(o.dispatchedAt));
   v.put("completedAt", ts(o.completedAt));
   v.put("cancelledAt", ts(o.cancelledAt));
+  PaymentRecord pr = payments.findByOrderId(o.id).orElse(null);
+  if (pr != null) {
+   v.put("paymentRecordStatus", pr.paymentStatus == null ? "" : pr.paymentStatus);
+   v.put("transactionReference", pr.transactionReference == null ? "" : pr.transactionReference);
+   v.put("sellerUpiId", pr.sellerUpiId == null ? "" : pr.sellerUpiId);
+   v.put("sellerQrCode", pr.sellerQrCode == null ? "" : pr.sellerQrCode);
+   v.put("bankDetails", pr.bankDetails == null ? "" : pr.bankDetails);
+   v.put("paymentAmount", pr.amount == null ? 0.0 : pr.amount);
+   v.put("paymentVerifiedAt", pr.verifiedAt == null ? "" : pr.verifiedAt.toString());
+   v.put("paymentRejectedReason", pr.rejectedReason == null ? "" : pr.rejectedReason);
+  } else {
+   v.put("paymentRecordStatus", "NONE");
+   v.put("transactionReference", "");
+   v.put("sellerUpiId", o.sellerShop == null ? "" : (o.sellerShop.upiId == null ? "" : o.sellerShop.upiId));
+   v.put("sellerQrCode", o.sellerShop == null ? "" : (o.sellerShop.upiQr == null ? "" : o.sellerShop.upiQr));
+   v.put("bankDetails", o.sellerShop == null ? "" : (o.sellerShop.bankDetails == null ? "" : o.sellerShop.bankDetails));
+   v.put("paymentAmount", o.totalAmount);
+  }
   List<Map<String,Object>> lines = new ArrayList<>();
   for (ShopOrderItem item : items.findByOrderId(o.id)) {
    Map<String,Object> line = new LinkedHashMap<>();

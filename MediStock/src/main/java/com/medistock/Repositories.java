@@ -52,6 +52,11 @@ interface SalesInvoiceItemRepository extends JpaRepository<SalesInvoiceItem,Long
  List<SalesInvoiceItem> findByInvoiceId(Long invoiceId);
 }
 
+interface PaymentRecordRepository extends JpaRepository<PaymentRecord,Long> {
+ Optional<PaymentRecord> findByOrderId(Long orderId);
+ List<PaymentRecord> findByOrderIdOrderByCreatedAtDesc(Long orderId);
+}
+
 interface AttendanceRepository extends JpaRepository<Attendance,Long> {
  List<Attendance> findByUserIdOrderByLoginAtDesc(Long userId);
  List<Attendance> findByUserIdAndStatus(Long userId, String status);

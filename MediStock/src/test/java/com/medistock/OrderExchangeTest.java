@@ -21,11 +21,13 @@ class OrderExchangeTest {
  private ShopRepository shops;
  private MedicineRepository meds;
  private NotificationRepository notifications;
+ private PaymentRecordRepository payments;
  private OrderController controller;
  private NetworkController network;
  private final List<ShopOrderItem> savedItems = new ArrayList<>();
  private final List<Notification> savedNotifications = new ArrayList<>();
  private final List<Medicine> savedMeds = new ArrayList<>();
+ private final List<PaymentRecord> savedPayments = new ArrayList<>();
 
  @BeforeEach
  void setUp() {
@@ -34,7 +36,8 @@ class OrderExchangeTest {
   shops = mock(ShopRepository.class);
   meds = mock(MedicineRepository.class);
   notifications = mock(NotificationRepository.class);
-  controller = new OrderController(orders, items, shops, meds, notifications);
+  payments = mock(PaymentRecordRepository.class);
+  controller = new OrderController(orders, items, shops, meds, notifications, payments);
   network = new NetworkController(meds, shops, notifications);
 
   AtomicLong orderIds = new AtomicLong(0);
@@ -61,6 +64,7 @@ class OrderExchangeTest {
    savedMeds.add(m);
    return m;
   });
+  when(payments.findByOrderId(anyLong())).thenReturn(Optional.empty());
  }
 
  private Shop shop(long id, String name, boolean verified) {
