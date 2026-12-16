@@ -529,7 +529,19 @@ function bindDashboardEvents(owner){
   $('actApply')?.addEventListener('click',loadActivity);
   $('shopSettingsForm')?.addEventListener('submit',saveShopSettings);
   $('setShopUpiQr')?.addEventListener('change',function(){const f=this.files&&this.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{shopUpiQr=r.result;if($('setShopUpiPreview')){$('setShopUpiPreview').src=r.result;$('setShopUpiPreview').hidden=false;}};r.readAsDataURL(f);});
-  $('setShopUpiId')?.addEventListener('input',function(){shopUpiId=this.value.trim();});
+  $('setShopUpiId')?.addEventListener('input',function(){
+    shopUpiId=this.value.trim();
+    const preview=$('setShopUpiPreview');
+    if(preview){
+      if(shopUpiId){
+        const uri=`upi://pay?pa=${encodeURIComponent(shopUpiId)}&pn=MediStock Pharmacy&cu=INR&tn=MediStock shop payment`;
+        preview.src=`https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data=${encodeURIComponent(uri)}`;
+        preview.hidden=false;
+      } else {
+        preview.hidden=true;
+      }
+    }
+  });
   $('refreshProfile')?.addEventListener('click',loadProfile);
   $('cancelMedEdit')?.addEventListener('click',()=>cancelMedicineEdit());
   document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>showView(b.dataset.jump));
