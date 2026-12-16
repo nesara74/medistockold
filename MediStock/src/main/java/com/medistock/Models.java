@@ -6,9 +6,8 @@ import java.time.LocalDate;
 @Entity @Table(name="shops")
 class Shop {
  @Id @GeneratedValue(strategy=GenerationType.IDENTITY) Long id;
- String name; String licenseNumber; String address; String phone;
- String upiQr;
- boolean verified=false; boolean active=true;
+ String name; String licenseNumber; String address; String phone; String upiQr; String upiId;
+  boolean verified=false; boolean active=true;
 }
 @Entity @Table(name="users")
 class AppUser {

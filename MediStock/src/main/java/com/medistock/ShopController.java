@@ -20,11 +20,12 @@ class ShopController {
   if(b.containsKey("address")) x.address=b.get("address");
   if(b.containsKey("phone")) x.phone=b.get("phone");
   if(b.containsKey("upiQr")) x.upiQr=b.get("upiQr");
-  shops.save(x); return Map.of("id",x.id,"name",x.name==null?"":x.name,"address",x.address==null?"":x.address,"phone",x.phone==null?"":x.phone,"licenseNumber",x.licenseNumber==null?"":x.licenseNumber,"upiQr",x.upiQr==null?"":x.upiQr);
+  if(b.containsKey("upiId")) x.upiId=b.get("upiId");
+  shops.save(x); return Map.of("id",x.id,"name",x.name==null?"":x.name,"address",x.address==null?"":x.address,"phone",x.phone==null?"":x.phone,"licenseNumber",x.licenseNumber==null?"":x.licenseNumber,"upiQr",x.upiQr==null?"":x.upiQr,"upiId",x.upiId==null?"":x.upiId);
  }
  @GetMapping("/mine") Map<String,Object> mine(HttpSession s){
   AppUser actor=SessionUser.get(s); SessionUser.ownerOrWorker(actor); Shop x=actor.shop;
-  return Map.of("id",x.id,"name",x.name==null?"":x.name,"address",x.address==null?"":x.address,"phone",x.phone==null?"":x.phone,"licenseNumber",x.licenseNumber==null?"":x.licenseNumber,"verified",x.verified,"active",x.active,"upiQr",x.upiQr==null?"":x.upiQr);
+  return Map.of("id",x.id,"name",x.name==null?"":x.name,"address",x.address==null?"":x.address,"phone",x.phone==null?"":x.phone,"licenseNumber",x.licenseNumber==null?"":x.licenseNumber,"verified",x.verified,"active",x.active,"upiQr",x.upiQr==null?"":x.upiQr,"upiId",x.upiId==null?"":x.upiId);
  }
  @PostMapping("/{id}/workers") Map<String,Object> addWorker(@PathVariable Long id,@RequestBody Map<String,String>b,HttpSession s){
   AppUser actor=SessionUser.get(s); SessionUser.role(actor,"SHOP_OWNER"); if(actor.shop==null||!actor.shop.id.equals(id)) throw new ResponseStatusException(HttpStatus.FORBIDDEN);
