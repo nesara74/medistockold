@@ -1,0 +1,20 @@
+2026-12-15T15:27:17.123438Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-12-15T15:27:17.333401Z 0 [System] [MY-010116] [Server] C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqld.exe (mysqld 8.4.9) starting as process 23772
+2026-12-15T15:27:17.357632Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-15T15:27:17.751887Z 1 [ERROR] [MY-013039] [InnoDB] Can't create UNDO tablespace innodb_undo_001  since 'C:\Users\nesar\Downloads\MediStock_Full_Project\.mysql-data\undo_001' already exists.
+2026-12-15T15:27:17.758798Z 1 [ERROR] [MY-012930] [InnoDB] Plugin initialization aborted with error Generic error.
+2026-12-15T15:27:17.819959Z 1 [ERROR] [MY-010334] [Server] Failed to initialize DD Storage Engine
+2026-12-15T15:27:17.823550Z 0 [ERROR] [MY-010020] [Server] Data Dictionary initialization failed.
+2026-12-15T15:27:17.824665Z 0 [ERROR] [MY-010119] [Server] Aborting
+2026-12-15T15:27:17.827145Z 0 [System] [MY-010910] [Server] C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqld.exe: Shutdown complete (mysqld 8.4.9)  MySQL Community Server - GPL.
+2026-12-15T15:27:17.828054Z 0 [System] [MY-015016] [Server] MySQL Server - end.
+2026-12-15T15:34:11.099187Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-12-15T15:34:11.310785Z 0 [System] [MY-010116] [Server] C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqld.exe (mysqld 8.4.9) starting as process 30672
+2026-12-15T15:34:11.327125Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-15T15:34:11.573777Z 1 [ERROR] [MY-013039] [InnoDB] Can't create UNDO tablespace innodb_undo_001  since '.\undo_001' already exists.
+2026-12-15T15:34:11.574733Z 1 [ERROR] [MY-012930] [InnoDB] Plugin initialization aborted with error Generic error.
+2026-12-15T15:34:11.631301Z 1 [ERROR] [MY-010334] [Server] Failed to initialize DD Storage Engine
+2026-12-15T15:34:11.633669Z 0 [ERROR] [MY-010020] [Server] Data Dictionary initialization failed.
+2026-12-15T15:34:11.635382Z 0 [ERROR] [MY-010119] [Server] Aborting
+2026-12-15T15:34:11.640625Z 0 [System] [MY-010910] [Server] C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqld.exe: Shutdown complete (mysqld 8.4.9)  MySQL Community Server - GPL.
+2026-12-15T15:34:11.642639Z 0 [System] [MY-015016] [Server] MySQL Server - end.
